@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+  <title id="title">Paper Trails architecture overview</title>
+  <desc id="desc">Terminal input enters a thin CLI adapter, which invokes the Rust game core. The core includes command parsing, virtual filesystem, engine state, and case scaffolding; it returns output through the CLI to the terminal. WebAssembly and browser support are marked as future milestones.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#3159db"/></marker></defs>
+  <rect width="1000" height="480" fill="#fcfaf3"/>
+  <text x="48" y="55" fill="#555e53" font-family="monospace" font-size="15" letter-spacing="2">ARCHITECTURE OVERVIEW · CURRENT CLI PROTOTYPE</text>
+  <g fill="#f5f2e7" stroke="#c7c9be" stroke-width="2"><rect x="48" y="175" width="170" height="112"/><rect x="310" y="175" width="180" height="112"/><rect x="580" y="120" width="365" height="224"/></g>
+  <text x="133" y="220" text-anchor="middle" fill="#202621" font-family="Georgia" font-size="25">Terminal</text><text x="133" y="252" text-anchor="middle" fill="#555e53" font-family="monospace" font-size="14">stdin / stdout</text>
+  <text x="400" y="220" text-anchor="middle" fill="#202621" font-family="Georgia" font-size="23">CLI adapter</text><text x="400" y="252" text-anchor="middle" fill="#555e53" font-family="monospace" font-size="14">apps/cli</text>
+  <text x="762" y="158" text-anchor="middle" fill="#202621" font-family="Georgia" font-size="25">Rust game core</text>
+  <g fill="#e6e8db" stroke="#c7c9be"><rect x="610" y="185" width="140" height="54"/><rect x="775" y="185" width="140" height="54"/><rect x="610" y="260" width="140" height="54"/><rect x="775" y="260" width="140" height="54"/></g>
+  <g fill="#202621" font-family="monospace" font-size="14" text-anchor="middle"><text x="680" y="218">command parsing</text><text x="845" y="218">virtual filesystem</text><text x="680" y="293">engine + state</text><text x="845" y="293">case scaffolding</text></g>
+  <g fill="none" stroke="#3159db" stroke-width="3" marker-end="url(#arrow)"><path d="M218 214h82"/><path d="M490 214h78"/><path d="M580 272H505V270H225"/></g>
+  <text x="500" y="412" text-anchor="middle" fill="#555e53" font-family="monospace" font-size="14">WASM adapter + browser UI · future milestones, not current features</text>
+</svg>

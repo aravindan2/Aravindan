@@ -1,125 +1,39 @@
 ---
-import type { Project } from '../data/projects';
-
-interface Props {
-  project: Project;
-}
-
-const { project } = Astro.props;
-const hasLinks = Boolean(project.repoUrl || project.demoUrl);
+import { sitePath } from '../lib/urls';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; compact?: boolean }
+const { project, compact = false } = Astro.props;
 ---
-
-<article class="card">
-  <div class="card-header">
-    <h3 class="card-title">{project.title}</h3>
-    {
-      hasLinks && (
-        <div class="card-links">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live Demo<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-        </div>
-      )
-    }
-  </div>
-
-  <p class="card-description">{project.description}</p>
-
-  <ul class="tags" aria-label={`Technologies used in ${project.title}`}>
-    {
-      project.technologies.map((technology) => (
-        <li class="tag">{technology}</li>
-      ))
-    }
-  </ul>
+<article class:list={['project-card', compact && 'compact']}>
+  <a class="project-card-link" href={sitePath(`work/${project.id}/`)} aria-label={`Read the ${project.data.title} case study`}>
+    <div class="project-art" aria-hidden={project.data.cover ? undefined : 'true'}>
+      {project.data.cover ? <img src={sitePath(project.data.cover.src)} width={project.data.cover.src.endsWith('.svg') ? 1000 : 1400} height={project.data.cover.src.endsWith('.svg') ? 480 : 709} alt={project.data.cover.alt} loading="lazy" decoding="async" /> : <span class="art-symbol">{project.data.title.split(/\s+/).map(w => w[0]).slice(0, 2).join('')}</span>}
+      <span class="art-label">{project.data.category} · {project.data.status.replace('-', ' ')}</span>
+    </div>
+    <div class="project-card-copy">
+      <p class="project-category">{project.data.category} <span>·</span> {project.data.status.replace('-', ' ')}</p>
+      <h3>{project.data.title}<span aria-hidden="true"> ↗</span></h3>
+      <p>{project.data.summary}</p>
+      {!compact && <ul class="tech-list" aria-label="Technologies">{project.data.technologies.slice(0, 5).map(tech => <li>{tech}</li>)}</ul>}
+    </div>
+  </a>
 </article>
-
 <style>
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: border-color 180ms ease, background-color 180ms ease,
-      transform 180ms ease;
-  }
-
-  .card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
-    transform: translateY(-2px);
-  }
-
-  .card-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 1.125rem;
-  }
-
-  .card-links {
-    display: flex;
-    gap: 0.875rem;
-    flex-shrink: 0;
-  }
-
-  .card-links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    white-space: nowrap;
-    transition: color 160ms ease;
-  }
-
-  .card-links a:hover {
-    color: var(--accent-strong);
-  }
-
-  .card-description {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9375rem;
-    flex-grow: 1;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .tag {
-    padding: 0.25rem 0.625rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg-soft);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
+  .project-card { border-top: 1px solid var(--line); }
+  .project-card-link { display: block; color: inherit; }
+  .project-art { position:relative; aspect-ratio: 1.8; background: var(--soft); color: var(--muted); padding: 1rem; display: flex; align-items:center; justify-content: center; overflow:hidden; font: .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; transition: background .2s ease; }
+  .project-art img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+  .art-label { position:absolute; left:.7rem; bottom:.6rem; z-index:1; padding:.25rem .4rem; background:var(--paper); }
+  .project-card:nth-child(3n + 2) .project-art { background: #e3e7dc; }
+  .project-card:nth-child(3n) .project-art { background: #e7e4da; }
+  .art-symbol { align-self: center; color: var(--accent); font: 5rem var(--font-serif); letter-spacing: -.1em; }
+  .project-card-link:hover .project-art, .project-card-link:focus-visible .project-art { background: #dce2d2; }
+  .project-card-copy { padding-block: 1rem 1.8rem; }
+  .project-category { margin: 0 0 .35rem !important; color: var(--muted) !important; font: .7rem var(--font-mono) !important; text-transform: uppercase; letter-spacing: .08em; }
+  .project-card h3 { margin: 0; font: 1.55rem var(--font-serif); letter-spacing: -.02em; }
+  .project-card h3 span { color: var(--accent); font: .9rem var(--font-sans); }
+  .project-card-copy > p:not(.project-category) { margin: .6rem 0 0; color: var(--muted); max-width: 56ch; }
+  .tech-list { margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font: .72rem var(--font-mono); }
+  .compact .project-art { display: none; }
+  .compact .project-card-copy { padding: .9rem 0 1.1rem; }
 </style>

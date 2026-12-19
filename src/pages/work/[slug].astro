@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { orderProjects } from '../../lib/content';
+import { projectPaths } from '../../lib/static-paths';
+import { sitePath } from '../../lib/urls';
+export async function getStaticPaths() { return projectPaths(); }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const projects = orderProjects(await getCollection('projects'));
+const related = projects.filter(item => item.id !== project.id && item.data.category === project.data.category).slice(0, 2);
+---
+<ContentLayout title={project.data.title} description={project.data.summary} eyebrow={`${project.data.category} · ${project.data.status.replace('-', ' ')}`}>
+  <p><strong>Project type:</strong> {project.data.kind} · <strong>Technologies:</strong> {project.data.technologies.join(', ')}</p>
+  <nav class="project-links" aria-label="Project links">
+    {project.data.repository && <a href={project.data.repository} target="_blank" rel="noopener noreferrer">Source repository ↗</a>}
+    {project.data.publications?.map(publication => <a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title} ↗</a>)}
+  </nav>
+  {project.data.cover && <figure class="project-figure"><img src={sitePath(project.data.cover.src)} width={project.data.cover.src.endsWith('.svg') ? 1000 : 1400} height={project.data.cover.src.endsWith('.svg') ? 480 : 709} alt={project.data.cover.alt} decoding="async" /><figcaption>{project.data.cover.caption} <span>{project.data.cover.credit}</span></figcaption></figure>}
+  <Content />
+  {project.data.demo?.status === 'available' && <p><a href={project.data.demo.url} target="_blank" rel="noopener noreferrer">Live demo ↗</a>{project.data.demo.checked && <small> Last checked {project.data.demo.checked.toLocaleDateString()}</small>}</p>}
+  {project.data.demo && project.data.demo.status !== 'available' && <p>Demo {project.data.demo.status}; the case study and source remain available.</p>}
+  {related.length > 0 && <aside class="related"><h2>Related work</h2>{related.map(item => <ProjectCard project={item} compact />)}</aside>}
+</ContentLayout>
+<style>.project-links { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0 2rem; font: .76rem var(--font-mono); } .project-links a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; } .project-figure { margin: 2rem 0 3rem; } .project-figure img { width:100%; height:auto; border:1px solid var(--line); } .project-figure figcaption { margin-top:.6rem; color:var(--muted); font-size:.8rem; } .project-figure figcaption span { display:block; font: .68rem var(--font-mono); } .related { margin-top: 4rem; border-top: 1px solid var(--line); padding-top: 1rem; } .related h2 { font: 1.5rem var(--font-serif); }</style>

@@ -1,32 +1,46 @@
 ---
-import SocialLinks from './SocialLinks.astro';
+import { sitePath } from '../lib/urls';
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="container">
-    <!--<p class="hero-eyebrow">av4008 · new york university</p> -->
-
-    <h1 id="hero-heading">Aravindan Vemula</h1>
-
-    <p class="hero-subtitle">Computer Science Graduate Student · Software &amp; ML&nbsp;Systems</p>
-
-    <p class="hero-intro">
-      I'm a Computer Science graduate student at NYU interested in building
-      scalable software systems, machine learning infrastructure, and
-      data-intensive applications. I enjoy working across the stack, from
-      distributed data pipelines to intelligent applications.
-    </p>
-
-    <div class="hero-actions">
-      <a class="button" href="#projects">View Projects</a>
-      <SocialLinks />
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Computer science · New York</p>
+      <h1 id="hero-heading">Building to<br /><em>understand.</em></h1>
+      <p class="hero-intro">I’m Aravindan, a Computer Science graduate student at NYU exploring the systems behind useful software: data pipelines, machine learning infrastructure, and thoughtful applications.</p>
+      <div class="hero-actions">
+        <a class="button" href={sitePath('work/')}>Explore work <span aria-hidden="true">↗</span></a>
+        <a class="text-action" href={sitePath('about/#resume')}>Resume details <span>(PDF available on request)</span></a>
+      </div>
+      <p class="hero-social"><a href="https://github.com/aravindan2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/aravindan-v12" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+    </div>
+    <div class="hero-art" role="img" aria-label="An abstract map of connected ideas, with branching lines, nodes, and a cobalt focal point">
+      <svg viewBox="0 0 600 500" aria-hidden="true" focusable="false">
+        <g class="art-lines" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M84 374 180 298 260 330 345 220 430 255 520 140"/><path d="M180 298 168 180 260 128 345 220 355 90"/><path d="M260 330 286 430 405 392 430 255"/><path d="M168 180 94 104M260 128 355 90 454 74M405 392 500 430"/>
+        </g>
+        <g fill="var(--paper)" stroke="currentColor" stroke-width="2"><circle cx="84" cy="374" r="7"/><circle cx="180" cy="298" r="9"/><circle cx="260" cy="330" r="6"/><circle cx="345" cy="220" r="11"/><circle cx="430" cy="255" r="7"/><circle cx="520" cy="140" r="8"/><circle cx="168" cy="180" r="6"/><circle cx="260" cy="128" r="7"/><circle cx="286" cy="430" r="6"/><circle cx="405" cy="392" r="8"/><circle cx="355" cy="90" r="6"/><circle cx="454" cy="74" r="5"/><circle cx="94" cy="104" r="5"/><circle cx="500" cy="430" r="5"/></g>
+        <circle cx="345" cy="220" r="24" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="345" cy="220" r="4" fill="var(--accent)"/>
+        <text x="82" y="414">questions</text><text x="438" y="295">systems</text><text x="280" y="474">connections, not conclusions</text>
+      </svg>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(4rem, 12vw, 8rem) clamp(3.5rem, 9vw, 6.5rem);
+    padding-block: clamp(3rem, 8vw, 6.5rem);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+  .hero-copy { position: relative; z-index: 1; }
+  .eyebrow { margin: 0 0 1.2rem; color: var(--muted); font: .75rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .hero-art { color: #9ba58f; margin-inline: -2rem; }
+  .hero-art svg { width: 100%; overflow: visible; }
+  .hero-art text { fill: var(--muted); font: 11px var(--font-mono); letter-spacing: .04em; }
+  .art-lines path { stroke-dasharray: 600; stroke-dashoffset: 0; }
+  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; } .hero-art { max-width: 500px; margin: -1rem auto -2rem; } }
   }
 
   .hero-eyebrow {
@@ -40,53 +54,52 @@ import SocialLinks from './SocialLinks.astro';
 
   h1 {
     margin: 0;
-    font-size: clamp(2.5rem, 7vw, 4.25rem);
-    font-weight: 650;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: .98;
   }
-
-  .hero-subtitle {
-    margin: 1rem 0 0;
-    font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
-    color: var(--accent);
-    font-weight: 500;
-  }
+  h1 em { color: var(--accent); font-weight: 400; }
 
   .hero-intro {
     margin: 1.5rem 0 0;
-    max-width: 62ch;
-    font-size: clamp(1rem, 1.6vw, 1.0625rem);
-    color: var(--text-muted);
+    max-width: 52ch;
+    font-size: clamp(1.0625rem, 1.6vw, 1.125rem);
+    color: var(--muted);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.25rem;
-    margin-top: 2.25rem;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
   }
 
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.6875rem 1.25rem;
-    border-radius: var(--radius-sm);
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
     background: var(--accent);
-    color: var(--accent-ink);
+    color: var(--white);
     font-size: 0.9375rem;
     font-weight: 600;
     transition: background-color 160ms ease, transform 160ms ease;
   }
 
   .button:hover {
-    background: var(--accent-strong);
+    background: #203ca4;
     transform: translateY(-1px);
   }
 
   .button:active {
     transform: translateY(0);
   }
+  .text-action { padding: .65rem 0; color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+  .text-action span { color: var(--muted); font-size: .85rem; }
+  .hero-social { display: flex; gap: 1.25rem; margin: 1.35rem 0 0; font: .8rem var(--font-mono); color: var(--muted); }
+  .hero-social a:hover { color: var(--accent); }
 </style>

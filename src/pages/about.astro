@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sitePath } from '../lib/urls';
+---
+<Layout title="About — Aravindan Vemula" description="Education, research experience, interests, and resume information for Aravindan Vemula.">
+  <div class="container about-page"><p class="section-index">About / Background</p><h1>Learning by<br /><em>building carefully.</em></h1><section class="about-grid"><div><h2>In brief</h2><p>I’m a Computer Science master’s student at New York University, expected to graduate in May 2027. I’m interested in software engineering, machine learning, and distributed systems, particularly where the boundaries between them become the interesting part.</p><p>My recent work has been research-oriented and shaped by implementation: data pipelines, model services, retrieval systems, and the tools used to evaluate them.</p></div><div><h2>Education</h2><p><strong>New York University</strong><br />M.S. Computer Science · Expected May 2027</p><h2 id="experience">Experience</h2><p><strong>Undergraduate Research Assistant</strong><br />Vellore Institute of Technology · Jan 2024 – Aug 2025</p><p>Research and engineering work involving streaming data, intrusion detection, and ECG signal classification. Specific project attribution and publication details are being reviewed against source materials.</p><h2>Technical interests</h2><p>Python · SQL · PyTorch · Transformers · FastAPI · Docker · Kubernetes · Kafka · PostgreSQL · Neo4j · WebAssembly</p></div></section><section class="credentials"><h2>Research &amp; credentials</h2><ul><li><span>Optimized Neural Networks Yielding eXplainable Insights from ECG Signals-Based Data Streams</span><time>2025</time></li><li><span>Streamlined Data Pipeline for Real-Time Threat Detection and Model Inference</span><time>2025</time></li><li><span>Smart Glass for Assisting Visually Impaired Users with Voice Assistance · Patent No. 452885</span><time>2023</time></li></ul><h3>Certifications</h3><ul><li><span>AWS Certified Solutions Architect – Associate</span><time>AWS</time></li><li><span>AWS Certified Cloud Practitioner</span><time>AWS</time></li></ul><p class="credential-note">Titles and credentials are carried over from the existing portfolio; publication links and patent details still need a source check.</p></section><section class="resume" id="resume"><h2>Resume</h2><p>The public PDF is not available yet. I’m preparing a current, public-safe version.</p><a class="arrow-link" href="mailto:av4008@nyu.edu?subject=Resume%20request">Request resume by email ↗</a><p class="filename">Developer note: add an owner-approved, redacted PDF at <code>public/resume/aravindan-vemula-resume.pdf</code> before enabling download.</p><a class="arrow-link" href={sitePath() + '#contact'}>Contact ↗</a></section></div>
+</Layout>
+<style>
+  .about-page { padding-block: 4rem 6rem; }
+  h1 { margin: .5rem 0 3rem; font: clamp(3rem, 7vw, 6rem)/.98 var(--font-serif); letter-spacing: -.05em; } h1 em { color: var(--accent); font-weight: 400; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 6rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  h2 { font: 1.7rem var(--font-serif); margin: 1.8rem 0 .6rem; } .about-grid h2:first-child { margin-top: 0; }
+  .about-grid p, .resume p { color: var(--muted); max-width: 62ch; }
+  .resume { margin-top: 3rem; padding: 2rem; background: var(--soft); }
+  .resume h2 { margin-top: 0; }
+  .credentials { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .credentials ul { display:grid; gap:.55rem; max-width:70ch; padding:0; margin:1rem 0 1.5rem; list-style:none; }
+  .credentials li { display:flex; justify-content:space-between; gap:1rem; color:var(--muted); }
+  .credentials time { flex:none; font:.72rem var(--font-mono); }
+  .credentials h3 { margin:1.5rem 0 .5rem; font:1.2rem var(--font-serif); }
+  .credential-note { color:var(--muted); font-size:.82rem; }
+  .arrow-link { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .filename { font-size: .82rem; } .filename code { overflow-wrap: anywhere; }
+  @media(max-width:650px) { .about-grid { grid-template-columns: 1fr; gap: 1rem; } .resume { padding: 1.25rem; } .credentials li { align-items:flex-start; flex-direction:column; gap:.1rem; } }
+</style>
