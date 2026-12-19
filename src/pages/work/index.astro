@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { orderProjects } from '../../lib/content';
+const projects = orderProjects(await getCollection('projects'));
+const categories = ['All', 'AI / Research', 'Systems', 'Applications'];
+---
+<Layout title="Work — Aravindan Vemula" description="Selected software, systems, and research projects by Aravindan Vemula.">
+  <section class="page-head container"><p class="section-index">Projects / Archive</p><h1>Work in progress<br /><em>and in retrospect.</em></h1><p>Research, software, and experiments. Each entry links to its current evidence and open questions.</p></section>
+  <section class="container archive" aria-label="Project archive"><div class="filters" role="group" aria-label="Filter projects by category">{categories.map((category, index) => <button type="button" data-filter={category} aria-pressed={index === 0}>{category}</button>)}</div><p class="result-count" aria-live="polite">{projects.length} projects</p><div class="archive-grid">{projects.map(project => <div class="filter-item" data-category={project.data.category} data-search={`${project.data.title} ${project.data.summary} ${project.data.technologies.join(' ')}`}><ProjectCard project={project} /></div>)}</div><p class="no-results" hidden>No projects match this filter. <button type="button" data-reset>Show all projects</button></p></section>
+</Layout>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.filter-item')];
+  const count = document.querySelector<HTMLElement>('.result-count');
+  const empty = document.querySelector<HTMLElement>('.no-results');
+  function setFilter(category: string) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+    let visible = 0;
+    items.forEach(item => { const show = category === 'All' || item.dataset.category === category; item.hidden = !show; if (show) visible++; });
+    if (count) count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    if (empty) empty.hidden = visible !== 0;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter ?? 'All')));
+  document.querySelector('[data-reset]')?.addEventListener('click', () => setFilter('All'));
+</script>
+<style>
+  .page-head { padding-block: clamp(3.5rem, 9vw, 7rem) 3rem; border-bottom: 1px solid var(--line); }
+  .page-head h1 { margin: 0; font: clamp(3rem, 7vw, 6rem)/.98 var(--font-serif); letter-spacing: -.05em; }
+  .page-head h1 em { color: var(--accent); font-weight: 400; }
+  .page-head > p:last-child { max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
+  .archive { padding-block: 2rem 5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .filters button, .no-results button { min-height: 44px; border: 1px solid var(--line); padding: .5rem .8rem; background: transparent; color: var(--ink); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .result-count { color: var(--muted); font: .75rem var(--font-mono); }
+  .archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .filter-item[hidden] { display: none; }
+  .no-results[hidden] { display: none; }
+  @media(max-width:650px) { .archive-grid { grid-template-columns: 1fr; } }
+</style>

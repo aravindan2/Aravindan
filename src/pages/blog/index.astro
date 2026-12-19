@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { orderPosts } from '../../lib/content';
+import { sitePath } from '../../lib/urls';
+const posts = orderPosts(await getCollection('blog'));
+---
+<Layout title="Writing — Aravindan Vemula" description="Technical notes and build logs by Aravindan Vemula.">
+  <section class="container page-head"><p class="section-index">Writing / Field notes</p><h1>Notes from<br /><em>the work.</em></h1><p>Technical writing, build logs, and questions I’m still working through.</p></section>
+  <section class="container writing">{posts.length ? <ol>{posts.map(post => <li><a href={sitePath(`blog/${post.id}/`)}><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time><div><h2>{post.data.title}</h2><p>{post.data.description}</p><span>{post.data.tags.join(' · ')}</span></div><span aria-hidden="true">↗</span></a></li>)}</ol> : <p>No published articles yet. Drafts are kept out of the public index.</p>}</section>
+</Layout>
+<style>
+  .page-head { padding-block: 5rem 3rem; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font: clamp(3.5rem, 8vw, 6.5rem)/.95 var(--font-serif); letter-spacing: -.05em; } h1 em { color: var(--accent); font-weight: 400; }
+  .page-head > p:last-child, .writing > p { color: var(--muted); font-size: 1.1rem; }
+  .writing { padding-block: 2rem 6rem; }
+  ol { list-style: none; padding: 0; }
+  li { border-bottom: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: 10rem 1fr 2rem; align-items: start; gap: 1rem; padding: 1.5rem 0; }
+  time, li div > span { color: var(--muted); font: .72rem var(--font-mono); }
+  h2 { margin: 0; font: 1.7rem var(--font-serif); } li p { margin: .3rem 0; color: var(--muted); }
+  li a:hover h2 { color: var(--accent); }
+  @media(max-width:650px) { li a { grid-template-columns: 1fr 1.5rem; } time { grid-column: 1; } li div { grid-column: 1; grid-row: 2; } li a > span { grid-column: 2; grid-row: 1 / span 2; } }
+</style>

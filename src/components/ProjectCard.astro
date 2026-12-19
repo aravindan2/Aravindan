@@ -1,125 +1,75 @@
 ---
-import type { Project } from '../data/projects';
+import { sitePath } from '../lib/urls';
+import type { CollectionEntry } from 'astro:content';
 
-interface Props {
-  project: Project;
-}
-
-const { project } = Astro.props;
-const hasLinks = Boolean(project.repoUrl || project.demoUrl);
+interface Props { project: CollectionEntry<'projects'>; compact?: boolean }
+const { project, compact = false } = Astro.props;
+const hasCover = Boolean(project.data.cover);
 ---
 
-<article class="card">
-  <div class="card-header">
-    <h3 class="card-title">{project.title}</h3>
-    {
-      hasLinks && (
-        <div class="card-links">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live Demo<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
+<article class:list={['project-card', compact && 'compact']} data-featured-row={!compact ? '' : undefined} data-project-id={!compact ? project.id : undefined}>
+  {!compact && <figure class="project-media" data-project-media>
+    <div class:list={['media-visual', project.data.cover?.src.endsWith('.svg') && 'diagram']}>
+      {project.data.cover ? (
+        <img
+          src={sitePath(project.data.cover.src)}
+          width={project.data.cover.src.endsWith('.svg') ? 960 : 1400}
+          height={project.data.cover.src.endsWith('.svg') ? 310 : 709}
+          alt={project.data.cover.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="concept-illustration" role="img" aria-label={`Conceptual illustration for ${project.data.title}; no project screenshot supplied`}>
+          <svg viewBox="0 0 720 360" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2"><path d="M100 255 225 128 355 220 488 96 625 190M225 128l22 136 108-44 67 106 66-230M355 220l-18 88 151 18 137-136"/></g>
+            <g fill="var(--paper)" stroke="currentColor" stroke-width="2"><circle cx="100" cy="255" r="8"/><circle cx="225" cy="128" r="9"/><circle cx="355" cy="220" r="11"/><circle cx="488" cy="96" r="8"/><circle cx="625" cy="190" r="9"/><circle cx="247" cy="264" r="6"/><circle cx="421" cy="326" r="6"/></g>
+          </svg>
+          <span>Conceptual illustration · no screenshot supplied</span>
         </div>
-      )
-    }
+      )}
+      {!project.data.cover?.src.endsWith('.svg') && <svg class="project-corners" viewBox="0 0 100 52" aria-hidden="true" focusable="false">
+        <path d="M3 13V3H17M83 3H97V13M3 39V49H17M83 49V39H97" />
+      </svg>}
+    </div>
+    <figcaption>
+      {hasCover ? <>{project.data.cover?.caption} <span>{project.data.cover?.credit}</span></> : <>Conceptual illustration; no project screenshot supplied.</>}
+    </figcaption>
+  </figure>}
+  <div class="project-card-copy">
+    <p class="project-category">{project.data.category} <span aria-hidden="true">·</span> {project.data.status.replace('-', ' ')}</p>
+    <h3><a href={sitePath(`work/${project.id}/`)}>{project.data.title}<span aria-hidden="true"> ↗</span></a></h3>
+    <p class="project-summary">{project.data.summary}</p>
+    {!compact && <ul class="tech-list" aria-label={`Technologies used in ${project.data.title}`}>{project.data.technologies.slice(0, 5).map(tech => <li>{tech}</li>)}</ul>}
+    {project.data.repository && <a class="source-link" href={project.data.repository} target="_blank" rel="noopener noreferrer">Source repository ↗<span class="sr-only"> (opens in a new tab)</span></a>}
   </div>
-
-  <p class="card-description">{project.description}</p>
-
-  <ul class="tags" aria-label={`Technologies used in ${project.title}`}>
-    {
-      project.technologies.map((technology) => (
-        <li class="tag">{technology}</li>
-      ))
-    }
-  </ul>
 </article>
 
 <style>
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: border-color 180ms ease, background-color 180ms ease,
-      transform 180ms ease;
-  }
-
-  .card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
-    transform: translateY(-2px);
-  }
-
-  .card-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 1.125rem;
-  }
-
-  .card-links {
-    display: flex;
-    gap: 0.875rem;
-    flex-shrink: 0;
-  }
-
-  .card-links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    white-space: nowrap;
-    transition: color 160ms ease;
-  }
-
-  .card-links a:hover {
-    color: var(--accent-strong);
-  }
-
-  .card-description {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9375rem;
-    flex-grow: 1;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .tag {
-    padding: 0.25rem 0.625rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg-soft);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
+  .project-card { position:relative; min-width: 0; }
+  .project-media { margin: 0 0 1rem; }
+  .media-visual { position: relative; display: block; overflow: hidden; background: var(--white); color: #86917d; aspect-ratio: 1.92; }
+  .media-visual.diagram { aspect-ratio: 960 / 310; border: 1px solid var(--line); }
+  .media-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .concept-illustration { position: absolute; inset: 0; display: grid; place-items: center; background: var(--soft); }
+  .concept-illustration svg { width: 100%; height: 100%; padding: 1rem; }
+  .concept-illustration span { position: absolute; bottom: .5rem; left: .6rem; padding: .2rem .35rem; color: var(--muted); background: var(--paper); font: .58rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+  .project-corners { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: .86; pointer-events: none; }
+  .project-media figcaption { margin-top: .5rem; color: var(--muted); font-size: .7rem; line-height: 1.4; }
+  .project-media figcaption span { display: block; font: .64rem var(--font-mono); }
+  .project-card-copy { padding-block: .25rem 1.5rem; }
+  .project-category { margin: 0 0 .35rem; color: var(--muted); font: .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  h3 { margin: 0; font: clamp(1.35rem, 2vw, 1.75rem)/1.12 var(--font-serif); letter-spacing: -.02em; }
+  h3 a { text-decoration-thickness: 1px; text-decoration-color: transparent; text-underline-offset: .22em; transition: text-decoration-color 160ms ease; }
+  h3 a span { display: inline-block; color: var(--accent); font: .8rem var(--font-sans); transition: transform 160ms ease; }
+  h3 a:hover, h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); }
+  h3 a:hover span, h3 a:focus-visible span { transform: translate(4px,-2px); }
+  .project-summary { max-width: 50ch; margin: .55rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .tech-list { display: flex; flex-wrap: wrap; gap: .3rem .85rem; margin: .75rem 0 0; color: var(--muted); font: .66rem var(--font-mono); }
+  .source-link { display: inline-block; margin-top: .65rem; color: var(--accent); font: .68rem var(--font-mono); text-decoration: underline; text-underline-offset: .2em; }
+  .compact { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  .compact .project-card-copy { padding-block: .75rem; }
+  .compact .project-summary { margin-top: .3rem; }
+  .compact .source-link { margin-top: .35rem; }
+  @media (max-width: 1023px), (max-height: 699px) { .project-media { margin-bottom: .75rem; } }
 </style>

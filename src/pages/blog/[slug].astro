@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { orderProjects, readingMinutes } from '../../lib/content';
+import { sitePath } from '../../lib/urls';
+import { blogPaths } from '../../lib/static-paths';
+export async function getStaticPaths() { return blogPaths(); }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const projects = orderProjects(await getCollection('projects'));
+const related = projects.filter(project => post.data.relatedProjects.includes(project.id));
+const minutes = readingMinutes(post.body ?? '');
+---
+<Layout title={`${post.data.title} — Aravindan Vemula`} description={post.data.description}>
+  <article class="container article"><a class="back-link" href={sitePath('blog/')}>← All writing</a><header><p class="section-index">{post.data.type} · {minutes} min read</p><h1>{post.data.title}</h1><p class="deck">{post.data.description}</p><p class="meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>{post.data.updatedDate && <> · Updated <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toLocaleDateString('en-US')}</time></>}{post.data.tags.length > 0 && <> · {post.data.tags.join(' · ')}</>}</p></header><div class="prose"><Content /></div>{related.length > 0 && <aside class="related"><h2>Related work</h2>{related.map(project => <a href={sitePath(`work/${project.id}/`)}>{project.data.title} ↗</a>)}</aside>}</article>
+</Layout>
+<style>
+  .article { padding-block: 3rem 6rem; }
+  .back-link { color: var(--accent); font: .8rem var(--font-mono); }
+  header { max-width: 72ch; padding-block: 2rem 2.5rem; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font: clamp(2.8rem, 7vw, 5rem)/1 var(--font-serif); letter-spacing: -.04em; }
+  .deck { color: var(--muted); font-size: 1.2rem; }
+  .meta { color: var(--muted); font: .72rem var(--font-mono); }
+  .prose { max-width: 72ch; padding-top: 1.5rem; }
+  .prose :global(h2) { margin-top: 2.2rem; font: 1.8rem var(--font-serif); }
+  .prose :global(p), .prose :global(li) { color: var(--muted); }
+  .prose :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .prose :global(ul), .prose :global(ol) { list-style: revert; padding-left: 1.5rem; }
+  .prose :global(pre), .prose :global(table) { max-width: 100%; overflow-x: auto; }
+  .prose :global(pre) { padding: 1rem; background: var(--soft); }
+  .related { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .related h2 { flex-basis: 100%; font: 1.4rem var(--font-serif); } .related a { color: var(--accent); }
+</style>

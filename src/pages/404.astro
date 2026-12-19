@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sitePath } from '../lib/urls';
+---
+<Layout title="Page not found — Aravindan Vemula" description="The page you requested could not be found.">
+  <section class="container not-found"><p class="section-index">404 / Unmapped path</p><h1>This trail<br /><em>ends here.</em></h1><p>The page may have moved or the address may be incomplete.</p><a class="arrow-link" href={sitePath()}>Return to the homepage ↗</a><br /><a class="arrow-link" href={sitePath('work/')}>Browse all work ↗</a></section>
+</Layout>
+<style>.not-found { padding-block: 6rem 8rem; } h1 { margin: 0; font: clamp(3.5rem, 8vw, 6.5rem)/.95 var(--font-serif); letter-spacing: -.05em; } h1 em { color: var(--accent); font-weight: 400; } .not-found p:not(.section-index) { color: var(--muted); font-size: 1.1rem; } .arrow-link { display: inline-block; margin-top: 1rem; color: var(--accent); }</style>
