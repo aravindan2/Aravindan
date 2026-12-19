@@ -12,9 +12,14 @@ publications:
     url: https://doi.org/10.1101/2025.03.04.640006
 cover:
   src: /images/projects/connection-miner-architecture.svg
-  alt: "Architecture overview showing single-cell RNA sequencing and connectome inputs flowing through preprocessing and a joint optimization solver to inferred cell types and gene interaction patterns"
-  caption: "Architecture overview of the pipeline documented in the repository README; no measured results are shown."
-  credit: "Diagram by Aravindan, based on aravindan2/connectionMiner README"
+  alt: "ConnectionMiner overview showing FlyWire RNA sequencing and connectome inputs feeding a joint solver that produces type and gene programs"
+  caption: "Source based pipeline overview; it describes the documented workflow and includes no measured results."
+  credit: "Architecture study by Aravindan, based on aravindan2/connectionMiner documentation"
+architectureDetail:
+  src: /images/projects/connection-miner-architecture-detail.svg
+  alt: "Detailed ConnectionMiner workflow showing expression and connectome inputs, matrix construction, preprocessing, alternating optimization, postprocessing, and exports"
+  caption: "Detailed workflow from the repository documentation; numerical results and validation are not represented."
+  credit: "Architecture study by Aravindan, based on aravindan2/connectionMiner documentation"
 draft: false
 verification: limited
 ---

@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { sitePath } from '../lib/urls';
+
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+---
+
+<aside class="motion-stage" data-motion-stage aria-hidden="true">
+  <div class="motion-stage-inner">
+    <div class="stage-artwork">
+    <div class="stage-media" data-stage-media>
+      {projects.map((project, index) => project.data.cover && (
+        <img
+          class:list={['stage-image', index === 0 && 'is-current']}
+          data-stage-image={project.id}
+          src={sitePath(project.data.stageImage ?? project.data.cover.src)}
+          width={(project.data.stageImage ?? project.data.cover.src).endsWith('.svg') ? 960 : 1400}
+          height={(project.data.stageImage ?? project.data.cover.src).endsWith('.svg') ? 310 : 709}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+        />
+      ))}
+    </div>
+
+    <svg class="stage-drawing" viewBox="0 0 720 600" role="presentation" focusable="false">
+      <defs>
+        <pattern id="home-motion-stage-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="#aab39e" stroke-width=".7" opacity=".55" />
+        </pattern>
+        <filter id="home-motion-stage-shadow" x="-20%" y="-20%" width="140%" height="160%">
+          <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#202621" flood-opacity=".12" />
+        </filter>
+      </defs>
+
+      <g class="stage-sheet stage-sheet-back" data-sheet="back">
+        <path d="M91 102 633 82 647 476 78 491Z" fill="#e6e8db" stroke="#b9c1b1" stroke-width="2" filter="url(#home-motion-stage-shadow)" />
+        <path d="M105 116 619 98 631 459 94 474Z" fill="url(#home-motion-stage-grid)" opacity=".75" />
+        <g class="pencil-ticks" fill="none" stroke="#8c9687" stroke-width="1.3">
+          <path d="M122 145h18m-9-9v18M590 124h16m-8-8v16M115 436h19m-10-9v18M599 426h18m-9-9v18" />
+          <path d="m161 105 12-3m410 373 11-1M632 163l5 12M83 382l4 13" />
+        </g>
+      </g>
+
+      <g class="stage-sheet stage-sheet-middle" data-sheet="middle">
+        <path d="M102 129 620 118 635 454 91 467Z" fill="#fcfaf3" stroke="#c7c9be" stroke-width="1.6" filter="url(#home-motion-stage-shadow)" />
+        <g class="stage-network" fill="none" stroke="#6c7568" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M147 207 227 178 291 216 354 179 424 210 501 169 565 205" />
+          <path d="M147 207 185 281 263 303 291 216M354 179 371 280 445 307 424 210M501 169 516 267 565 205" />
+          <path d="M185 281 149 357 229 389 263 303M371 280 334 376 445 307M516 267 559 351 445 307" />
+          <path d="m227 178 36-55m128 56 30-58m80 48 48-35M149 357l-31 39m216-20 26 56m199-87 34 23" stroke-dasharray="2 6" />
+        </g>
+        <g class="stage-nodes" fill="#fcfaf3" stroke="#555e53" stroke-width="1.5">
+          <circle cx="147" cy="207" r="5"/><circle cx="227" cy="178" r="4"/><circle cx="291" cy="216" r="5"/><circle cx="354" cy="179" r="4"/><circle cx="424" cy="210" r="5"/><circle cx="501" cy="169" r="4"/><circle cx="565" cy="205" r="5"/>
+          <circle cx="185" cy="281" r="4"/><circle cx="263" cy="303" r="5"/><circle cx="371" cy="280" r="4"/><circle cx="445" cy="307" r="5"/><circle cx="516" cy="267" r="4"/><circle cx="229" cy="389" r="4"/><circle cx="334" cy="376" r="5"/><circle cx="559" cy="351" r="4"/>
+        </g>
+        <g class="registration-marks" fill="none" stroke="#777f72" stroke-width="1.2">
+          <path d="M117 156h15m-8-7v15M585 147h15m-8-7v15M109 422h15m-8-7v15M589 414h15m-8-7v15" />
+        </g>
+      </g>
+
+      <g class="stage-sheet stage-sheet-front" data-sheet="front">
+        <path d="M70 104 646 126 624 477 83 454Z M79 153 641 153 641 421 79 421Z" fill="#f5f2e7" fill-rule="evenodd" stroke="#c7c9be" stroke-width="2" filter="url(#home-motion-stage-shadow)" />
+        <path d="M70 104 646 126 624 477 83 454Z M79 153 641 153 641 421 79 421Z" fill="#f5f2e7" fill-rule="evenodd" />
+        <path d="m80 106 80 3m414 16 63 3M83 454l80 4m393 14 65-2" fill="none" stroke="#d2d0c5" stroke-width="1.1" />
+        <path d="M99 440q51 7 96 2" fill="none" stroke="#9b9b8d" stroke-width="1" />
+        <text class="stage-margin-note" x="101" y="443">a question begins here</text>
+      </g>
+
+      <g class="stage-ink-wash" fill="none" stroke="#202621" stroke-width="1.1" opacity=".46">
+        <path d="M45 289q19-12 38 0m554 19q19-13 38-1M271 501q34 8 65 2" />
+        <path d="m31 310 9-2m618-4 12 3M202 94l8-4m309 419 12-2" stroke-dasharray="1 5" />
+      </g>
+    </svg>
+    <svg class="stage-brackets" viewBox="0 0 720 600" aria-hidden="true" focusable="false">
+      <g class="stage-corners" fill="none" stroke="#3159db" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+        <path class="corner corner-tl" d="M80 162v-10h10" />
+        <path class="corner corner-tr" d="M630 152h10v10" />
+        <path class="corner corner-bl" d="M80 336v10h10" />
+        <path class="corner corner-br" d="M630 346h10v-10" />
+      </g>
+    </svg>
+    <p class="stage-caption">A sketchbook view · project images &amp; diagrams</p>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .motion-stage { position: relative; min-width: 0; align-self: stretch; pointer-events: none; }
+  .motion-stage-inner { position: sticky; top: calc(var(--nav-height) + 1.5rem); width: 100%; height: min(76svh, 600px); aspect-ratio: 6 / 5; }
+  .stage-artwork { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 6 / 5; transform: translate(-50%, -50%); }
+  .stage-drawing { position: absolute; z-index:0; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .stage-media { position: absolute; z-index: 1; left: 12.5%; top: 27%; width: 75%; aspect-ratio: 960 / 310; display: grid; place-items: center; overflow: hidden; background: #fcfaf3; clip-path: inset(0 round 1px); }
+  .stage-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform-origin: 50% 50%; }
+  .stage-image.is-current { opacity: 1; }
+  .stage-brackets { position:absolute; z-index:2; inset:0; width:100%; height:100%; overflow:visible; }
+  .stage-caption { position: absolute; left: 12.5%; bottom: 8%; margin: 0; color: var(--muted); font: .66rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
+  .stage-margin-note { fill: #72786a; font: 8px var(--font-mono); letter-spacing: .06em; }
+  .stage-network { transform-box: fill-box; transform-origin: center; }
+  @media (max-width: 1023px), (max-height: 699px) {
+    .motion-stage { width: min(100%, 560px); height:auto; align-self:start; margin-inline: auto; }
+    .motion-stage-inner { position: relative; top: auto; height: auto; }
+  }
+</style>

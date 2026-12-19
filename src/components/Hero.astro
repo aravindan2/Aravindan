@@ -2,104 +2,35 @@
 import { sitePath } from '../lib/urls';
 ---
 
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Computer science · New York</p>
-      <h1 id="hero-heading">Building to<br /><em>understand.</em></h1>
-      <p class="hero-intro">I’m Aravindan, a Computer Science graduate student at NYU exploring the systems behind useful software: data pipelines, machine learning infrastructure, and thoughtful applications.</p>
-      <div class="hero-actions">
-        <a class="button" href={sitePath('work/')}>Explore work <span aria-hidden="true">↗</span></a>
-        <a class="text-action" href={sitePath('about/#resume')}>Resume details <span>(PDF available on request)</span></a>
-      </div>
-      <p class="hero-social"><a href="https://github.com/aravindan2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/aravindan-v12" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
-    </div>
-    <div class="hero-art" role="img" aria-label="An abstract map of connected ideas, with branching lines, nodes, and a cobalt focal point">
-      <svg viewBox="0 0 600 500" aria-hidden="true" focusable="false">
-        <g class="art-lines" fill="none" stroke="currentColor" stroke-width="1.4">
-          <path d="M84 374 180 298 260 330 345 220 430 255 520 140"/><path d="M180 298 168 180 260 128 345 220 355 90"/><path d="M260 330 286 430 405 392 430 255"/><path d="M168 180 94 104M260 128 355 90 454 74M405 392 500 430"/>
-        </g>
-        <g fill="var(--paper)" stroke="currentColor" stroke-width="2"><circle cx="84" cy="374" r="7"/><circle cx="180" cy="298" r="9"/><circle cx="260" cy="330" r="6"/><circle cx="345" cy="220" r="11"/><circle cx="430" cy="255" r="7"/><circle cx="520" cy="140" r="8"/><circle cx="168" cy="180" r="6"/><circle cx="260" cy="128" r="7"/><circle cx="286" cy="430" r="6"/><circle cx="405" cy="392" r="8"/><circle cx="355" cy="90" r="6"/><circle cx="454" cy="74" r="5"/><circle cx="94" cy="104" r="5"/><circle cx="500" cy="430" r="5"/></g>
-        <circle cx="345" cy="220" r="24" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="345" cy="220" r="4" fill="var(--accent)"/>
-        <text x="82" y="414">questions</text><text x="438" y="295">systems</text><text x="280" y="474">connections, not conclusions</text>
-      </svg>
-    </div>
+<section class="hero" aria-labelledby="hero-heading" id="home" data-reveal-section>
+  <p class="eyebrow">Computer science · New York</p>
+  <p class="hero-name">Aravindan Vemula</p>
+  <h1 id="hero-heading">Building to<br /><em>understand.</em></h1>
+  <p class="hero-intro">I’m a Computer Science graduate student at NYU exploring the systems behind useful software: data pipelines, machine learning infrastructure, and thoughtful applications.</p>
+  <div class="hero-actions">
+    <a class="button" href="#work">Explore work <span aria-hidden="true">↗</span></a>
+    <a class="text-action" href={sitePath('about/#resume')}>Resume details <span>(PDF available on request)</span></a>
+    <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>Reduce motion</button>
   </div>
+  <p class="hero-social"><a href="https://github.com/aravindan2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/aravindan-v12" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
 </section>
 
 <style>
-  .hero {
-    padding-block: clamp(3rem, 8vw, 6.5rem);
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
-  .hero-copy { position: relative; z-index: 1; }
-  .eyebrow { margin: 0 0 1.2rem; color: var(--muted); font: .75rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-  .hero-art { color: #9ba58f; margin-inline: -2rem; }
-  .hero-art svg { width: 100%; overflow: visible; }
-  .hero-art text { fill: var(--muted); font: 11px var(--font-mono); letter-spacing: .04em; }
-  .art-lines path { stroke-dasharray: 600; stroke-dashoffset: 0; }
-  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; } .hero-art { max-width: 500px; margin: -1rem auto -2rem; } }
-  }
-
-  .hero-eyebrow {
-    margin: 0 0 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    text-transform: lowercase;
-    color: var(--text-faint);
-  }
-
-  h1 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(3rem, 8vw, 6.4rem);
-    font-weight: 400;
-    letter-spacing: -0.055em;
-    line-height: .98;
-  }
+  .hero { grid-column: 1; grid-row: 1; min-height: clamp(560px, 62svh, 700px); display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
+  .eyebrow { margin: 0 0 .8rem; color: var(--muted); font: .72rem var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
+  .hero-name { margin: 0 0 .4rem; color: var(--muted); font: .95rem var(--font-mono); letter-spacing: .015em; }
+  h1 { margin: 0; font: clamp(3.2rem, 6.8vw, 6.15rem)/.96 var(--font-serif); font-weight: 400; letter-spacing: -.055em; }
   h1 em { color: var(--accent); font-weight: 400; }
-
-  .hero-intro {
-    margin: 1.5rem 0 0;
-    max-width: 52ch;
-    font-size: clamp(1.0625rem, 1.6vw, 1.125rem);
-    color: var(--muted);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-    margin-top: 1.75rem;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0.7rem 1.1rem;
-    background: var(--accent);
-    color: var(--white);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    transition: background-color 160ms ease, transform 160ms ease;
-  }
-
-  .button:hover {
-    background: #203ca4;
-    transform: translateY(-1px);
-  }
-
-  .button:active {
-    transform: translateY(0);
-  }
+  .hero-intro { max-width: 47ch; margin: 1.2rem 0 0; color: var(--muted); font-size: clamp(1.02rem, 1.5vw, 1.12rem); }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.4rem; }
+  .button { display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; padding: .65rem .95rem; background: var(--accent); color: var(--white); font-size: .91rem; font-weight: 600; transition: background-color 160ms ease, transform 160ms ease; }
+  .button:hover { background: #203ca4; transform: translateY(-1px); }
   .text-action { padding: .65rem 0; color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
-  .text-action span { color: var(--muted); font-size: .85rem; }
-  .hero-social { display: flex; gap: 1.25rem; margin: 1.35rem 0 0; font: .8rem var(--font-mono); color: var(--muted); }
+  .text-action span { color: var(--muted); font-size: .8rem; }
+  .hero-social { display: flex; gap: 1.1rem; margin: 1rem 0 0; color: var(--muted); font: .72rem var(--font-mono); }
   .hero-social a:hover { color: var(--accent); }
+  .motion-toggle { min-height: 42px; border: 1px solid var(--line); padding: .45rem .7rem; background: transparent; color: var(--muted); font: .7rem var(--font-mono); cursor: pointer; }
+  .motion-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .motion-toggle:disabled { cursor: default; opacity: .8; }
+  @media (max-width: 1023px), (max-height: 699px) { .hero { min-height: 0; padding-block: clamp(3rem, 8vh, 5rem) 2rem; } h1 { font-size: clamp(2.75rem, 10vw, 5rem); } }
 </style>

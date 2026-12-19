@@ -1,52 +1,194 @@
 ---
 import { getCollection } from 'astro:content';
+import '../styles/motion.css';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import MotionStage from '../components/MotionStage.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { orderProjects } from '../lib/content';
 import { sitePath } from '../lib/urls';
 
 const projects = orderProjects(await getCollection('projects'));
-const featured = projects.filter(project => project.data.featured !== undefined).slice(0, 2);
+const featured = projects.filter(project => project.data.featured !== undefined).slice(0, 4);
 const archivePreview = projects.filter(project => project.data.featured === undefined).slice(0, 3);
 const posts = (await getCollection('blog')).filter(post => !post.data.draft).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0, 3);
+const archiveSlideIndex = featured.length + 1;
+const notesSlideIndex = featured.length + 2;
+const aboutSlideIndex = featured.length + 3;
+const contactSlideIndex = featured.length + 4;
 ---
+
 <Layout>
-  <Hero />
-  <section class="credibility" aria-label="At a glance"><div class="container cred-grid"><p><strong>NYU</strong><span>M.S. Computer Science<br />Expected May 2027</span></p><p><strong>Focus</strong><span>Software &amp; machine learning systems</span></p><p><strong>Approach</strong><span>Research shaped by implementation</span></p></div></section>
-  <section class="section" id="projects" aria-labelledby="projects-title"><div class="container">
-    <header class="section-header"><span class="section-index">01 / Selected work</span><h2 class="section-title" id="projects-title">Questions turned into systems.</h2><p class="section-lede">A few projects exploring how software can make complex information more useful.</p></header>
-    <div class="featured-grid">{featured.map(project => <ProjectCard project={project} />)}</div>
-    <div class="archive-preview"><div><p class="eyebrow">More from the notebook</p><h3>Projects in progress and earlier experiments</h3></div><div class="archive-list">{archivePreview.map(project => <ProjectCard project={project} compact />)}</div><a class="arrow-link" href={sitePath('work/')}>Browse all {projects.length} projects <span aria-hidden="true">↗</span></a></div>
-  </div></section>
-  <section class="section notes" aria-labelledby="notes-title"><div class="container split-section"><header><span class="section-index">02 / Field notes</span><h2 class="section-title" id="notes-title">Writing as I learn.</h2></header><div>{posts.length ? <ul class="note-list">{posts.map(post => <li><a href={sitePath(`blog/${post.id}/`)}><span>{post.data.title}</span><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time></a></li>)}</ul> : <p class="empty-note">No published writing yet. Drafts stay private until they’re ready.</p>}</div></div></section>
-  <section class="section" id="about" aria-labelledby="about-title"><span class="sr-only" id="experience">Experience details now live on the About page.</span><div class="container split-section"><header><span class="section-index">03 / About</span><h2 class="section-title" id="about-title">Curious about the connective tissue.</h2></header><div class="about-copy"><p>I’m a Computer Science master’s student at New York University, interested in software engineering, machine learning, and distributed systems—especially where those areas meet.</p><p>My recent work spans research pipelines, retrieval systems, and data-intensive applications. I like understanding the full path from an idea to a system someone can use.</p><a class="arrow-link" href={sitePath('about/')}>A little more about me <span aria-hidden="true">↗</span></a></div></div></section>
-  <section class="section contact-section" id="contact" aria-labelledby="contact-title"><div class="container contact-inner"><div><span class="section-index">04 / Contact</span><h2 class="section-title" id="contact-title">Have a good question?</h2><p>For engineering opportunities, research, or a thoughtful conversation, reach me at <a class="link" href="mailto:av4008@nyu.edu">av4008@nyu.edu</a>.</p></div><div class="contact-links"><a href="https://github.com/aravindan2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/aravindan-v12" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={sitePath('about/#resume')}>Resume ↗</a></div></div></section>
+  <div class="journey-grid" data-motion-home>
+    <div class="slide-deck" data-slide-deck>
+      <div class="slide-track" data-slide-track>
+        <section class="slide-panel hero-slide" data-slide-panel data-slide-index="0" aria-label="Introduction">
+          <div class="panel-copy hero-copy">
+            <Hero />
+            <section class="credibility" aria-label="At a glance">
+              <p><strong>NYU</strong><span>M.S. Computer Science<br />Expected May 2027</span></p>
+              <p><strong>Focus</strong><span>Software &amp; machine learning systems</span></p>
+              <p><strong>Approach</strong><span>Research shaped by implementation</span></p>
+            </section>
+          </div>
+          <span class="slide-counter" aria-hidden="true">01 / {contactSlideIndex + 1}</span>
+        </section>
+
+        {featured.map((project, index) => (
+          <section class="slide-panel project-slide" id={index === 0 ? 'projects' : undefined} data-slide-panel data-slide-index={index + 1} data-project-panel data-project-id={project.id} aria-label={`Selected work: ${project.data.title}`}>
+            <div class="panel-copy">
+              {index === 0 && <header class="work-intro">
+                <span class="section-index">01 / Selected work</span>
+                <h2 class="section-title" id="work">Questions turned into systems.</h2>
+                <p class="section-lede">Research and software projects, explored through the evidence that exists today.</p>
+              </header>}
+              <ProjectCard project={project} />
+            </div>
+            <span class="slide-counter" aria-hidden="true">{String(index + 2).padStart(2, '0')} / {contactSlideIndex + 1}</span>
+          </section>
+        ))}
+
+        <section class="slide-panel archive-section" aria-labelledby="archive-title" data-slide-panel data-slide-index={archiveSlideIndex}>
+          <div class="slide-content">
+            <header class="archive-heading" data-archive-heading>
+              <span class="section-index">02 / Project archive</span>
+              <span class="archive-index-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <h2 class="section-title" id="archive-title">Other things in the notebook.</h2>
+              <p class="section-lede">Experiments, team work, and earlier systems—each with its current scope and open questions.</p>
+              <span class="archive-rule" data-archive-rule aria-hidden="true"></span>
+            </header>
+            <div class="archive-preview">
+              {archivePreview.map(project => <ProjectCard project={project} compact />)}
+            </div>
+            <a class="arrow-link all-work-link" href={sitePath('work/')}>Browse all {projects.length} projects <span aria-hidden="true">↗</span></a>
+          </div>
+          <span class="slide-counter" aria-hidden="true">{String(archiveSlideIndex + 1).padStart(2, '0')} / {contactSlideIndex + 1}</span>
+        </section>
+
+        <section class="slide-panel notes" aria-labelledby="notes-title" data-slide-panel data-slide-index={notesSlideIndex}>
+          <div class="slide-content split-section">
+            <header class="notes-heading"><span class="section-index">03 / Field notes</span><span class="folded-corner" aria-hidden="true"></span><h2 class="section-title" id="notes-title">Writing as I learn.</h2></header>
+            <div>{posts.length ? <ul class="note-list">{posts.map(post => <li><a href={sitePath(`blog/${post.id}/`)}><span>{post.data.title}</span><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time></a></li>)}</ul> : <p class="empty-note">No published writing yet. Drafts stay private until they’re ready.</p>}</div>
+          </div>
+          <span class="slide-counter" aria-hidden="true">{String(notesSlideIndex + 1).padStart(2, '0')} / {contactSlideIndex + 1}</span>
+        </section>
+
+        <section class="slide-panel about-slide" id="about" aria-labelledby="about-title" data-slide-panel data-slide-index={aboutSlideIndex}>
+          <span class="sr-only" id="experience">Experience details now live on the About page.</span>
+          <div class="slide-content split-section">
+            <header><span class="section-index">04 / About</span><h2 class="section-title" id="about-title">Curious about the connective tissue.</h2></header>
+            <div class="about-copy"><p>I’m a Computer Science master’s student at New York University, interested in software engineering, machine learning, and distributed systems—especially where those areas meet.</p><p>My recent work spans research pipelines, retrieval systems, and data-intensive applications. I like understanding the full path from an idea to a system someone can use.</p><a class="arrow-link" href={sitePath('about/')}>A little more about me <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <span class="slide-counter" aria-hidden="true">{String(aboutSlideIndex + 1).padStart(2, '0')} / {contactSlideIndex + 1}</span>
+        </section>
+
+        <section class="slide-panel contact-section" id="contact" aria-labelledby="contact-title" data-slide-panel data-slide-index={contactSlideIndex}>
+          <div class="slide-content contact-inner">
+            <div class="contact-copy"><span class="section-index">05 / Contact</span><h2 class="section-title" id="contact-title">Have a good question<span class="closing-period">.</span></h2><p>For engineering opportunities, research, or a thoughtful conversation, reach me at <a class="link" href="mailto:av4008@nyu.edu">av4008@nyu.edu</a>.</p></div>
+            <svg class="closing-mark" data-closing-mark viewBox="0 0 112 86" aria-hidden="true" focusable="false"><g class="closing-sheet closing-back"><path d="m9 16 88-7 5 63-88 7z" fill="#e6e8db" stroke="#c7c9be"/></g><g class="closing-sheet closing-middle"><path d="m15 11 87 9-9 59-87-8z" fill="#fcfaf3" stroke="#c7c9be"/></g><g class="closing-sheet closing-front"><path d="m22 15 81 12-10 52-81-11z" fill="#f5f2e7" stroke="#c7c9be"/><path d="m43 46 10 10 18-24" fill="none" stroke="#3159db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <div class="contact-links"><a href="https://github.com/aravindan2" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/aravindan-v12" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={sitePath('about/#resume')}>Resume ↗</a></div>
+          </div>
+          <span class="slide-counter" aria-hidden="true">{String(contactSlideIndex + 1).padStart(2, '0')} / {contactSlideIndex + 1}</span>
+        </section>
+      </div>
+    </div>
+    <MotionStage projects={featured} />
+  </div>
 </Layout>
+
+<script>
+  import '../scripts/motion';
+</script>
+
 <style>
-  .credibility { border-bottom: 1px solid var(--line); }
-  .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .cred-grid p { display: flex; gap: 1rem; align-items: baseline; margin: 0; padding: 1.2rem 1rem 1.2rem 0; border-right: 1px solid var(--line); }
-  .cred-grid p + p { padding-left: 1rem; } .cred-grid p:last-child { border: 0; }
-  .cred-grid strong { color: var(--accent); font: .72rem var(--font-mono); text-transform: uppercase; }
-  .cred-grid span { color: var(--muted); font-size: .84rem; line-height: 1.5; }
-  .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); }
-  .archive-preview { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: .75fr 1.25fr; gap: 1rem 3rem; }
-  .archive-preview h3 { max-width: 18ch; margin: 0; font: 1.7rem/1.15 var(--font-serif); }
-  .archive-list { grid-row: span 2; }
-  .arrow-link { display: inline-flex; align-items: center; gap: .5rem; width: fit-content; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-  .split-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem 5rem; }
-  .split-section .section-title { max-width: 14ch; font: clamp(2rem, 4vw, 3.25rem)/1.04 var(--font-serif); }
-  .empty-note, .about-copy p, .contact-inner p { margin-top: 0; color: var(--muted); font-size: 1.06rem; }
-  .about-copy p + p { margin-top: 1rem; }
-  .note-list li { border-top: 1px solid var(--line); }
-  .note-list a { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
-  .note-list a:hover span { color: var(--accent); } .note-list time { flex: none; color: var(--muted); font: .72rem var(--font-mono); }
-  .contact-section { background: var(--soft); }
-  .contact-inner { display: flex; justify-content: space-between; gap: 3rem; align-items: end; }
-  .contact-inner .section-title { font: clamp(2.4rem, 5vw, 4rem)/1 var(--font-serif); }
-  .contact-inner p { max-width: 52ch; margin: 1rem 0 0; }
-  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; font: .78rem var(--font-mono); }
-  .contact-links a:hover { color: var(--accent); }
-  @media(max-width:700px) { .cred-grid { grid-template-columns: 1fr; } .cred-grid p, .cred-grid p + p { border-right: 0; border-bottom: 1px solid var(--line); padding: .9rem 0; } .featured-grid { grid-template-columns: 1fr; gap: .5rem; } .archive-preview, .split-section { grid-template-columns: 1fr; gap: 1.5rem; } .archive-list { grid-row: auto; } .contact-inner { align-items: flex-start; flex-direction: column; gap: 1.5rem; } }
+  .journey-grid { position:relative; width:100%; max-width:1320px; margin-inline:auto; }
+  .slide-panel { position:relative; min-height:calc(100svh - var(--nav-height)); padding:clamp(2rem,5vw,4.5rem); border-bottom:1px solid var(--line); }
+  .panel-copy,.slide-content { position:relative; z-index:2; width:100%; }
+  .hero-slide { display:flex; align-items:center; }
+  .hero-copy { width:48%; min-height:100%; }
+  .credibility { position:absolute; left:clamp(2rem,5vw,4.5rem); bottom:2rem; width:min(48%,620px); display:flex; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .credibility p { display:flex; align-items:baseline; gap:.7rem; margin:0; padding:.8rem .75rem .8rem 0; color:var(--muted); font-size:.72rem; line-height:1.35; }
+  .credibility p+p { padding-left:.75rem; border-left:1px solid var(--line); }
+  .credibility strong { color:var(--accent); font:.63rem var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+  .project-slide { display:flex; align-items:center; }
+  .project-slide .panel-copy { width:48%; }
+  .project-slide .project-card { min-height:0; }
+  .project-slide .project-card-copy { padding-block:.5rem; }
+  .project-slide .project-summary { max-width:46ch; font-size:1rem; }
+  .work-intro { margin-bottom:1rem; }
+  .work-intro .section-title { max-width:14ch; font-size:clamp(2.2rem,4vw,3.5rem); }
+  .work-intro .section-lede { font-size:.9rem; }
+  .slide-content { max-width:1180px; margin-inline:auto; }
+  .archive-section { display:flex; align-items:center; border-top:1px solid var(--line); }
+  .archive-heading { position:relative; max-width:760px; padding-bottom:1.5rem; border-bottom:1px solid var(--line); }
+  .archive-rule { position:absolute; left:0; bottom:-1px; width:100%; height:2px; background:var(--accent); transform:scaleX(1); transform-origin:left; }
+  .archive-heading .section-title { max-width:18ch; font-size:clamp(2.1rem,4vw,3.2rem); }
+  .archive-index-mark { position:absolute; right:0; top:0; display:block; width:1.4rem; height:1.4rem; }
+  .archive-index-mark i { position:absolute; width:.4rem; height:.4rem; border:1px solid var(--accent); }
+  .archive-index-mark i:nth-child(1) { left:0;top:0; } .archive-index-mark i:nth-child(2) { right:0;top:0; }
+  .archive-index-mark i:nth-child(3) { left:0;bottom:0; } .archive-index-mark i:nth-child(4) { right:0;bottom:0; }
+  .archive-preview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 2.5rem; padding-top:1.5rem; }
+  .all-work-link { margin-top:1.5rem; }
+  .arrow-link { display:inline-flex; align-items:center; gap:.5rem; width:fit-content; color:var(--accent); text-decoration:underline; text-underline-offset:.25em; }
+  .notes,.about-slide { display:flex; align-items:center; }
+  .split-section { display:grid; grid-template-columns:.8fr 1.2fr; gap:2rem 5rem; }
+  .split-section .section-title { max-width:14ch; font:clamp(2rem,4vw,3.25rem)/1.04 var(--font-serif); }
+  .empty-note,.about-copy p,.contact-inner p { margin-top:0; color:var(--muted); font-size:1.06rem; }
+  .about-copy p+p { margin-top:1rem; }
+  .note-list { margin:0; padding:0; list-style:none; }
+  .note-list li { border-top:1px solid var(--line); }
+  .note-list a { display:flex; justify-content:space-between; gap:1rem; padding:.9rem 0; }
+  .note-list a:hover span { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:.22em; }
+  .note-list time { flex:none; color:var(--muted); font:.7rem var(--font-mono); }
+  .notes-heading { position:relative; padding-right:2rem; }
+  .folded-corner { position:absolute; right:0;top:.25rem; width:1.35rem;height:1.35rem; background:linear-gradient(135deg,transparent 48%,var(--line) 49%,var(--paper) 52%); transform-origin:top right; }
+  .contact-section { display:flex; align-items:center; background:var(--soft); }
+  .contact-inner { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1.4rem 3rem; }
+  .contact-copy .section-title { font:clamp(2.4rem,5vw,4rem)/1 var(--font-serif); }
+  .contact-inner p { max-width:52ch; margin:1rem 0 0; }
+  .contact-links { display:flex; gap:1rem; flex-wrap:wrap; grid-column:1; font:.75rem var(--font-mono); }
+  .contact-links a:hover { color:var(--accent); }
+  .closing-period { color:var(--accent); }
+  .closing-mark { width:clamp(5rem,10vw,8rem); grid-column:2; grid-row:1 / span 2; }
+  .slide-counter { position:absolute; z-index:3; right:clamp(1.2rem,3vw,2.5rem); bottom:1.5rem; color:var(--muted); font:.66rem var(--font-mono); letter-spacing:.08em; }
+  .journey-grid.motion-desktop { max-width:none; margin:0; }
+  .journey-grid.motion-desktop { height:100svh; overflow:hidden; }
+  .journey-grid.motion-desktop .slide-deck { position:relative; height:100%; overflow:hidden; }
+  .journey-grid.motion-desktop .slide-track { display:flex; flex-direction:column; width:100%; height:max-content; }
+  .journey-grid.motion-desktop .slide-panel { flex:0 0 100svh; width:100%; height:100svh; min-height:0; overflow:hidden; }
+  .journey-grid.motion-desktop .hero-slide { padding:clamp(2rem,5vw,4.5rem); }
+  .journey-grid.motion-desktop :global(.hero) { grid-column:auto; grid-row:auto; min-height:0; padding:0; }
+  .journey-grid.motion-desktop .project-slide :global(.project-media) { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .journey-grid.motion-desktop .project-slide :global(.project-card-copy) { padding-block:.25rem; }
+  .journey-grid.motion-desktop :global(.motion-stage) { display:block; position:absolute; z-index:1; top:0; right:0; width:54%; height:100svh; }
+  .journey-grid.motion-desktop :global(.motion-stage-inner) { position:absolute; top:2%; right:0; width:100%; height:96%; aspect-ratio:auto; }
+  .journey-grid.motion-desktop .archive-preview { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .journey-grid.motion-desktop .slide-panel .section-title { max-width:18ch; }
+  .journey-grid.motion-desktop .closing-mark { opacity:.9; }
+  .journey-grid:not(.motion-desktop) :global(.motion-stage) { display:none; }
+  @media(max-width:1023px),(max-height:699px) {
+    .journey-grid { width:100%; max-width:none; }
+    .slide-panel { min-height:0; height:auto; padding:clamp(2.5rem,8vh,5rem) clamp(1.2rem,5vw,2.5rem); overflow:visible; }
+    .slide-deck,.slide-track { height:auto!important; overflow:visible!important; }
+    .slide-track { display:block!important; transform:none!important; }
+    .journey-grid :global(.motion-stage) { display:none!important; }
+    .hero-copy,.project-slide .panel-copy { width:100%; }
+    .hero-slide { display:block; }
+    .credibility { position:static; width:100%; margin-top:1.5rem; }
+    .project-slide { display:block; }
+    .project-slide .project-card { display:block; padding-block:1.5rem; }
+    .project-slide .project-media { position:relative; width:auto; height:auto; margin:0 0 .75rem; overflow:visible; clip-path:none; }
+    .project-slide .project-card-copy { padding-block:.5rem 1.2rem; }
+    .archive-section,.notes,.about-slide,.contact-section { display:block; }
+    .archive-preview { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:650px) {
+    .credibility p { flex:1 1 100%; padding:.65rem 0; }
+    .credibility p+p { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+    .archive-preview,.split-section { grid-template-columns:1fr; gap:1.25rem; }
+    .contact-inner { grid-template-columns:1fr; }
+    .closing-mark { position:absolute; right:1.4rem; top:2rem; width:4.5rem; grid-column:auto; grid-row:auto; opacity:.72; }
+    .contact-copy { padding-right:2rem; }
+    .contact-links { grid-column:1; }
+  }
 </style>

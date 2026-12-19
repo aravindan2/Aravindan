@@ -16,6 +16,8 @@ const projects = defineCollection({
     publications: z.array(z.object({ title: z.string(), url: httpsUrl })).optional(),
     demo: z.object({ url: httpsUrl, status: z.enum(['available', 'paused', 'planned']), checked: z.coerce.date().optional() }).optional(),
     cover: z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), caption: z.string().min(1), credit: z.string().min(1) }).optional(),
+    stageImage: z.string().startsWith('/').optional(),
+    architectureDetail: z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), caption: z.string().min(1), credit: z.string().min(1) }).optional(),
     draft: z.boolean().default(true), verification: z.enum(['verified', 'limited']).default('limited'),
   }),
 });

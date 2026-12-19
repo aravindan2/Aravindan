@@ -6,6 +6,16 @@ kind: team
 technologies: [Python, Django, PostgreSQL]
 status: completed
 repository: https://github.com/aravindan2/team-5-fall26
+cover:
+  src: /images/projects/team5-architecture.svg
+  alt: "NYC Parks Events overview showing city event records flowing through a Django service to PostgreSQL and event search"
+  caption: "Source based overview of the team project."
+  credit: "Architecture study by Aravindan, based on aravindan2/team-5-fall26 source"
+architectureDetail:
+  src: /images/projects/team5-architecture-detail.svg
+  alt: "Detailed NYC Parks Events diagram showing event feed synchronization into Django and PostgreSQL, then search and account features"
+  caption: "Detailed team project view; individual ownership and contributions are not inferred."
+  credit: "Architecture study by Aravindan, based on aravindan2/team-5-fall26 source"
 draft: false
 verification: limited
 ---

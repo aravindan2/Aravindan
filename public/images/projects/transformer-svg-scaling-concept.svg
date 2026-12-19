@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual SVG model scaling diagram</title>
+  <desc id="desc">A conceptual flow from SVG examples, through a transformer model, to generated SVG output. This is not a measured result.</desc>
+  <rect width="1200" height="620" fill="#f5f2e7"/>
+  <g fill="none" stroke="#7d8778" stroke-width="2">
+    <path d="M83 98h1034v424H83z" stroke-dasharray="3 10"/>
+    <path d="M337 310h113m300 0h113" stroke="#3159db" stroke-width="3"/>
+    <path d="m434 298 16 12-16 12m300-24 16 12-16 12" stroke="#3159db" stroke-width="3"/>
+    <rect x="121" y="202" width="198" height="216" rx="4" fill="#fcfaf3"/>
+    <rect x="488" y="172" width="224" height="276" rx="4" fill="#e6e8db"/>
+    <rect x="881" y="202" width="198" height="216" rx="4" fill="#fcfaf3"/>
+  </g>
+  <g fill="#202621" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+    <text x="220" y="160" font-size="17" letter-spacing="2">SVG EXAMPLES</text>
+    <text x="600" y="136" font-size="17" letter-spacing="2">TRANSFORMER</text>
+    <text x="980" y="160" font-size="17" letter-spacing="2">SVG OUTPUT</text>
+    <text x="220" y="460" fill="#70786b" font-size="13">data scale</text>
+    <text x="600" y="490" fill="#70786b" font-size="13">model &amp; compute</text>
+    <text x="980" y="460" fill="#70786b" font-size="13">generation task</text>
+  </g>
+  <g fill="none" stroke="#606a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M156 260h128M156 295h92M156 330h112M156 365h72"/>
+    <path d="M925 346h108l-19-31-21 17-20-45-21 29-14-12-13 42z"/>
+    <rect x="548" y="216" width="104" height="46" rx="23"/>
+    <rect x="526" y="290" width="148" height="46" rx="23"/>
+    <rect x="548" y="364" width="104" height="46" rx="23"/>
+    <path d="M600 262v28m0 46v28"/>
+  </g>
+  <g fill="#3159db">
+    <circle cx="548" cy="239" r="5"/><circle cx="652" cy="239" r="5"/>
+    <circle cx="526" cy="313" r="5"/><circle cx="674" cy="313" r="5"/>
+    <circle cx="548" cy="387" r="5"/><circle cx="652" cy="387" r="5"/>
+  </g>
+  <text x="600" y="566" fill="#70786b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle" letter-spacing="1.5">CONCEPTUAL RESEARCH FLOW · NO METRICS SHOWN</text>
+</svg>

@@ -1,0 +1,65 @@
+/* Homepage-only motion behavior. Static content remains visible until the
+   controller reports that every matching timeline has been built. */
+.stage-sheet,
+.stage-network,
+.stage-nodes,
+.stage-corners,
+.stage-ink-wash,
+.closing-sheet { transform-box: view-box; transform-origin: center; }
+
+.stage-sheet-back { transform: rotate(-8deg) translate(-14px, 11px); }
+.stage-sheet-middle { transform: rotate(5deg) translate(13px, 7px); }
+.stage-sheet-front { transform: rotate(-2deg) translate(7px, -4px); }
+.closing-back { transform: rotate(-8deg) translate(-3px, 2px); }
+.closing-middle { transform: rotate(5deg) translate(2px, 2px); }
+.closing-front { transform: rotate(-2deg) translate(1px, -1px); }
+.stage-network path { stroke-dasharray: 460; stroke-dashoffset: 0; }
+.stage-margin-note { transition: opacity 180ms ease; }
+
+.project-corners path { vector-effect: non-scaling-stroke; }
+.journey-grid.motion-mobile .project-media img {
+  clip-path: inset(var(--motion-clip, 0%) round 1px);
+  transform: translateY(calc((1 - var(--image-progress, 1)) * 18px)) scale(calc(.92 + var(--image-progress, 1) * .08));
+  transform-origin: center;
+  will-change: clip-path, transform;
+}
+.journey-grid.motion-mobile .project-corners { opacity: var(--corner-reveal, .86); }
+
+.journey-grid.motion-desktop > .motion-stage {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.journey-grid.motion-desktop .feature-rows .project-media {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.journey-grid.motion-mobile .motion-stage .stage-sheet-back,
+.journey-grid.motion-mobile .motion-stage .stage-sheet-middle,
+.journey-grid.motion-mobile .motion-stage .stage-sheet-front,
+.journey-grid.motion-mobile .motion-stage .stage-corners {
+  transform-box: view-box;
+}
+
+html[data-motion-mode="reduce"] .stage-media,
+html[data-motion-mode="reduce"] .project-media img { clip-path: none !important; }
+
+html[data-motion-mode="reduce"] .stage-image { opacity: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-sheet,
+  .stage-network,
+  .stage-nodes,
+  .stage-corners,
+  .stage-ink-wash,
+  .closing-sheet,
+  .project-corners { animation: none !important; transition: none !important; }
+  .stage-media,
+  .project-media img { clip-path: none !important; }
+}

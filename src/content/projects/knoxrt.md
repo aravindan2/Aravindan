@@ -5,6 +5,16 @@ category: AI / Research
 kind: research
 technologies: [Python, Apache Kafka, PyFlink, CNN, LSTM, GRU, PostgreSQL]
 status: completed
+cover:
+  src: /images/projects/knoxrt-architecture.svg
+  alt: "Conceptual KNOXRT diagram showing Kafka events flowing through PyFlink and detection models to PostgreSQL predictions"
+  caption: "Conceptual overview based on the existing portfolio description; source wiring and measured results remain unverified."
+  credit: "Architecture study by Aravindan, based on the portfolio project description"
+architectureDetail:
+  src: /images/projects/knoxrt-architecture-detail.svg
+  alt: "Conceptual detailed KNOXRT pipeline with event ingestion, feature processing, CNN, LSTM and GRU models, and PostgreSQL outputs"
+  caption: "Conceptual detail; implementation and research results need source verification."
+  credit: "Architecture study by Aravindan, based on the portfolio project description"
 draft: false
 verification: limited
 ---

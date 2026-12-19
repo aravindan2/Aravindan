@@ -6,6 +6,16 @@ kind: prototype
 technologies: [AWS, image search]
 status: prototype
 repository: https://github.com/aravindan2/Memory_Lane
+cover:
+  src: /images/projects/memory-lane-architecture.svg
+  alt: "Memory Lane overview showing photo upload and search through a browser UI and API to image results"
+  caption: "Source based overview of the photo search project."
+  credit: "Architecture study by Aravindan, based on aravindan2/Memory_Lane source"
+architectureDetail:
+  src: /images/projects/memory-lane-architecture-detail.svg
+  alt: "Detailed Memory Lane diagram showing photo uploads, browser search, API requests, image processing, and result display"
+  caption: "Detailed source view; external service configuration and deployment remain to be confirmed."
+  credit: "Architecture study by Aravindan, based on aravindan2/Memory_Lane source"
 draft: false
 verification: limited
 ---

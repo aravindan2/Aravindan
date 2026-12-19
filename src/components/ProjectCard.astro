@@ -1,39 +1,75 @@
 ---
 import { sitePath } from '../lib/urls';
 import type { CollectionEntry } from 'astro:content';
+
 interface Props { project: CollectionEntry<'projects'>; compact?: boolean }
 const { project, compact = false } = Astro.props;
+const hasCover = Boolean(project.data.cover);
 ---
-<article class:list={['project-card', compact && 'compact']}>
-  <a class="project-card-link" href={sitePath(`work/${project.id}/`)} aria-label={`Read the ${project.data.title} case study`}>
-    <div class="project-art" aria-hidden={project.data.cover ? undefined : 'true'}>
-      {project.data.cover ? <img src={sitePath(project.data.cover.src)} width={project.data.cover.src.endsWith('.svg') ? 1000 : 1400} height={project.data.cover.src.endsWith('.svg') ? 480 : 709} alt={project.data.cover.alt} loading="lazy" decoding="async" /> : <span class="art-symbol">{project.data.title.split(/\s+/).map(w => w[0]).slice(0, 2).join('')}</span>}
-      <span class="art-label">{project.data.category} · {project.data.status.replace('-', ' ')}</span>
+
+<article class:list={['project-card', compact && 'compact']} data-featured-row={!compact ? '' : undefined} data-project-id={!compact ? project.id : undefined}>
+  {!compact && <figure class="project-media" data-project-media>
+    <div class:list={['media-visual', project.data.cover?.src.endsWith('.svg') && 'diagram']}>
+      {project.data.cover ? (
+        <img
+          src={sitePath(project.data.cover.src)}
+          width={project.data.cover.src.endsWith('.svg') ? 960 : 1400}
+          height={project.data.cover.src.endsWith('.svg') ? 310 : 709}
+          alt={project.data.cover.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="concept-illustration" role="img" aria-label={`Conceptual illustration for ${project.data.title}; no project screenshot supplied`}>
+          <svg viewBox="0 0 720 360" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2"><path d="M100 255 225 128 355 220 488 96 625 190M225 128l22 136 108-44 67 106 66-230M355 220l-18 88 151 18 137-136"/></g>
+            <g fill="var(--paper)" stroke="currentColor" stroke-width="2"><circle cx="100" cy="255" r="8"/><circle cx="225" cy="128" r="9"/><circle cx="355" cy="220" r="11"/><circle cx="488" cy="96" r="8"/><circle cx="625" cy="190" r="9"/><circle cx="247" cy="264" r="6"/><circle cx="421" cy="326" r="6"/></g>
+          </svg>
+          <span>Conceptual illustration · no screenshot supplied</span>
+        </div>
+      )}
+      {!project.data.cover?.src.endsWith('.svg') && <svg class="project-corners" viewBox="0 0 100 52" aria-hidden="true" focusable="false">
+        <path d="M3 13V3H17M83 3H97V13M3 39V49H17M83 49V39H97" />
+      </svg>}
     </div>
-    <div class="project-card-copy">
-      <p class="project-category">{project.data.category} <span>·</span> {project.data.status.replace('-', ' ')}</p>
-      <h3>{project.data.title}<span aria-hidden="true"> ↗</span></h3>
-      <p>{project.data.summary}</p>
-      {!compact && <ul class="tech-list" aria-label="Technologies">{project.data.technologies.slice(0, 5).map(tech => <li>{tech}</li>)}</ul>}
-    </div>
-  </a>
+    <figcaption>
+      {hasCover ? <>{project.data.cover?.caption} <span>{project.data.cover?.credit}</span></> : <>Conceptual illustration; no project screenshot supplied.</>}
+    </figcaption>
+  </figure>}
+  <div class="project-card-copy">
+    <p class="project-category">{project.data.category} <span aria-hidden="true">·</span> {project.data.status.replace('-', ' ')}</p>
+    <h3><a href={sitePath(`work/${project.id}/`)}>{project.data.title}<span aria-hidden="true"> ↗</span></a></h3>
+    <p class="project-summary">{project.data.summary}</p>
+    {!compact && <ul class="tech-list" aria-label={`Technologies used in ${project.data.title}`}>{project.data.technologies.slice(0, 5).map(tech => <li>{tech}</li>)}</ul>}
+    {project.data.repository && <a class="source-link" href={project.data.repository} target="_blank" rel="noopener noreferrer">Source repository ↗<span class="sr-only"> (opens in a new tab)</span></a>}
+  </div>
 </article>
+
 <style>
-  .project-card { border-top: 1px solid var(--line); }
-  .project-card-link { display: block; color: inherit; }
-  .project-art { position:relative; aspect-ratio: 1.8; background: var(--soft); color: var(--muted); padding: 1rem; display: flex; align-items:center; justify-content: center; overflow:hidden; font: .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; transition: background .2s ease; }
-  .project-art img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
-  .art-label { position:absolute; left:.7rem; bottom:.6rem; z-index:1; padding:.25rem .4rem; background:var(--paper); }
-  .project-card:nth-child(3n + 2) .project-art { background: #e3e7dc; }
-  .project-card:nth-child(3n) .project-art { background: #e7e4da; }
-  .art-symbol { align-self: center; color: var(--accent); font: 5rem var(--font-serif); letter-spacing: -.1em; }
-  .project-card-link:hover .project-art, .project-card-link:focus-visible .project-art { background: #dce2d2; }
-  .project-card-copy { padding-block: 1rem 1.8rem; }
-  .project-category { margin: 0 0 .35rem !important; color: var(--muted) !important; font: .7rem var(--font-mono) !important; text-transform: uppercase; letter-spacing: .08em; }
-  .project-card h3 { margin: 0; font: 1.55rem var(--font-serif); letter-spacing: -.02em; }
-  .project-card h3 span { color: var(--accent); font: .9rem var(--font-sans); }
-  .project-card-copy > p:not(.project-category) { margin: .6rem 0 0; color: var(--muted); max-width: 56ch; }
-  .tech-list { margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font: .72rem var(--font-mono); }
-  .compact .project-art { display: none; }
-  .compact .project-card-copy { padding: .9rem 0 1.1rem; }
+  .project-card { position:relative; min-width: 0; }
+  .project-media { margin: 0 0 1rem; }
+  .media-visual { position: relative; display: block; overflow: hidden; background: var(--white); color: #86917d; aspect-ratio: 1.92; }
+  .media-visual.diagram { aspect-ratio: 960 / 310; border: 1px solid var(--line); }
+  .media-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .concept-illustration { position: absolute; inset: 0; display: grid; place-items: center; background: var(--soft); }
+  .concept-illustration svg { width: 100%; height: 100%; padding: 1rem; }
+  .concept-illustration span { position: absolute; bottom: .5rem; left: .6rem; padding: .2rem .35rem; color: var(--muted); background: var(--paper); font: .58rem var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+  .project-corners { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: .86; pointer-events: none; }
+  .project-media figcaption { margin-top: .5rem; color: var(--muted); font-size: .7rem; line-height: 1.4; }
+  .project-media figcaption span { display: block; font: .64rem var(--font-mono); }
+  .project-card-copy { padding-block: .25rem 1.5rem; }
+  .project-category { margin: 0 0 .35rem; color: var(--muted); font: .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  h3 { margin: 0; font: clamp(1.35rem, 2vw, 1.75rem)/1.12 var(--font-serif); letter-spacing: -.02em; }
+  h3 a { text-decoration-thickness: 1px; text-decoration-color: transparent; text-underline-offset: .22em; transition: text-decoration-color 160ms ease; }
+  h3 a span { display: inline-block; color: var(--accent); font: .8rem var(--font-sans); transition: transform 160ms ease; }
+  h3 a:hover, h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); }
+  h3 a:hover span, h3 a:focus-visible span { transform: translate(4px,-2px); }
+  .project-summary { max-width: 50ch; margin: .55rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .tech-list { display: flex; flex-wrap: wrap; gap: .3rem .85rem; margin: .75rem 0 0; color: var(--muted); font: .66rem var(--font-mono); }
+  .source-link { display: inline-block; margin-top: .65rem; color: var(--accent); font: .68rem var(--font-mono); text-decoration: underline; text-underline-offset: .2em; }
+  .compact { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  .compact .project-card-copy { padding-block: .75rem; }
+  .compact .project-summary { margin-top: .3rem; }
+  .compact .source-link { margin-top: .35rem; }
+  @media (max-width: 1023px), (max-height: 699px) { .project-media { margin-bottom: .75rem; } }
 </style>

@@ -5,12 +5,19 @@ category: AI / Research
 kind: prototype
 technologies: [Python, FastAPI, Neo4j, Ollama, Gemma, Streamlit, Docker]
 status: prototype
+featured: 3
 repository: https://github.com/aravindan2/Erika-AI-Tutor
 cover:
-  src: /images/projects/graphrag-explorer.jpg
-  alt: "Graph visualization interface showing a dense knowledge graph with a results overview and concept labels"
-  caption: "Repository screenshot of the GraphRAG Explorer knowledge graph interface."
-  credit: "Screenshot from aravindan2/Erika-AI-Tutor, image.png"
+  src: /images/projects/graphrag-explorer-architecture.svg
+  alt: "GraphRAG overview showing documents and URLs entering a graph and local model workflow, with answers grounded in retrieved context"
+  caption: "Source based overview of the Erika AI Tutor GraphRAG flow."
+  credit: "Architecture study by Aravindan, based on aravindan2/Erika-AI-Tutor documentation"
+stageImage: /images/projects/graphrag-explorer.jpg
+architectureDetail:
+  src: /images/projects/graphrag-explorer-architecture-detail.svg
+  alt: "Detailed GraphRAG diagram showing document ingestion, Streamlit UI, graph extraction, Neo4j, Ollama with Gemma, community summaries, and context grounded answers"
+  caption: "Detailed ingestion and retrieval view based on the repository documentation."
+  credit: "Architecture study by Aravindan, based on aravindan2/Erika-AI-Tutor documentation"
 draft: false
 verification: limited
 ---

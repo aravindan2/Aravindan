@@ -9,9 +9,14 @@ featured: 1
 repository: https://github.com/aravindan2/Paper_trails
 cover:
   src: /images/projects/paper-trails-architecture.svg
-  alt: "Architecture overview showing terminal input flowing through the Paper Trails Rust game core and back to terminal output"
-  caption: "Architecture overview based on the repository README; browser and WebAssembly adapters are future milestones."
-  credit: "Diagram by Aravindan, based on aravindan2/Paper_trails README"
+  alt: "Paper Trails overview diagram showing player input entering a shared Rust game engine and producing investigation evidence and a verdict"
+  caption: "Source based architecture overview. Browser and WebAssembly adapters are shown as planned interfaces, not completed features."
+  credit: "Architecture study by Aravindan, based on aravindan2/Paper_trails documentation"
+architectureDetail:
+  src: /images/projects/paper-trails-architecture-detail.svg
+  alt: "Detailed Paper Trails diagram showing the native CLI and planned browser adapter connected to the Rust game engine, virtual filesystem, investigation state, and forensic helpers"
+  caption: "Detailed system view; browser and WASM paths are future milestones in the repository README."
+  credit: "Architecture study by Aravindan, based on aravindan2/Paper_trails documentation"
 draft: false
 verification: limited
 ---
