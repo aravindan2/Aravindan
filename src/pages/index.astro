@@ -9,7 +9,7 @@ import { orderProjects } from '../lib/content';
 import { sitePath } from '../lib/urls';
 
 const projects = orderProjects(await getCollection('projects'));
-const featured = projects.filter(project => project.data.featured !== undefined).slice(0, 4);
+const featured = projects.filter(project => project.data.featured !== undefined).slice(0, 5);
 const archivePreview = projects.filter(project => project.data.featured === undefined).slice(0, 3);
 const posts = (await getCollection('blog')).filter(post => !post.data.draft).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0, 3);
 const archiveSlideIndex = featured.length + 1;

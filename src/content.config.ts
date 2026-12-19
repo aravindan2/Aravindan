@@ -12,6 +12,7 @@ const projects = defineCollection({
     technologies: z.array(z.string()).min(1),
     status: z.enum(['completed', 'in-progress', 'prototype', 'archived']),
     featured: z.number().optional(), date: z.coerce.date().optional(),
+    playable: z.boolean().default(false),
     repository: httpsUrl.optional(),
     publications: z.array(z.object({ title: z.string(), url: httpsUrl })).optional(),
     demo: z.object({ url: httpsUrl, status: z.enum(['available', 'paused', 'planned']), checked: z.coerce.date().optional() }).optional(),
